@@ -1,3 +1,152 @@
-<h1>
-    Number Guessing Machine v1.0
-</h1>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Guess</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 20px 0;
+            font-size: 18px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #5365c5;
+        }
+
+        button:disabled {
+            background: #999;
+            cursor: not-allowed;
+        }
+
+        #result {
+            margin-top: 25px;
+            font-size: 18px;
+            color: #333;
+            min-height: 60px;
+        }
+
+        .success {
+            color: #28a745;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Number Guess</h1>
+
+        <p>Enter a number:</p>
+
+        <input
+            type="number"
+            id="numberInput"
+            placeholder="Enter your number"
+            step="1"
+        >
+
+        <button id="submitBtn" onclick="numberGuest()">
+            Submit
+        </button>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function sleep(seconds) {
+            return new Promise(resolve => {
+                setTimeout(resolve, seconds * 1000);
+            });
+        }
+
+        async function numberGuest() {
+            const input = document.getElementById("numberInput");
+            const button = document.getElementById("submitBtn");
+            const result = document.getElementById("result");
+
+            // Get user's input
+            const number = input.value.trim();
+
+            // Validate input
+            if (number === "" || !Number.isFinite(Number(number))) {
+                result.textContent = "Please enter a valid number!";
+                return;
+            }
+
+            // Disable button while processing
+            button.disabled = true;
+            input.disabled = true;
+
+            result.textContent = "Processing...";
+
+            await sleep(2);
+
+            result.textContent = "Just a moment...";
+
+            await sleep(2);
+
+            result.textContent = "Done!";
+
+            await sleep(2);
+
+            result.innerHTML = `
+                <p class="success">
+                    The number you guess is ${Number(number)}
+                </p>
+            `;
+
+            // Enable button again
+            button.disabled = false;
+            input.disabled = false;
+        }
+    </script>
+
+</body>
+</html>
